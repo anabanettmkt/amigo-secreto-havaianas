@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Secreto Havaianas</title>
+<meta name="claude:search" content="Página de amigo secreto: a pessoa abre o link pessoal, toca no botão e descobre quem tirou. O presente é um par de Havaianas. Visual simples e festivo, feito para celular. Também chamada de sorteio de amigo secreto ou revelação.">
+<style>
+:root{--bg:#fff7e6;--ink:#1b2b1f;--green:#0a8f4a;--yellow:#ffc928;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#10231a;--ink:#fdf3da;--card:#173325}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.card{width:100%;max-width:420px;background:var(--card);border-radius:24px;padding:32px 24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.12);border-top:10px solid var(--green)}
+.emoji{font-size:56px;line-height:1}
+h1{font-size:22px;margin:12px 0 4px}
+.sub{opacity:.75;margin:0 0 24px;font-size:15px}
+button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:16px 28px;font-size:18px;font-weight:700;cursor:pointer;width:100%}
+button:active{transform:scale(.98)}
+.label{font-size:14px;opacity:.7;text-transform:uppercase;letter-spacing:.08em;margin:8px 0}
+.name{font-size:40px;font-weight:800;margin:6px 0 18px;color:var(--green);word-break:break-word}
+.gift{background:var(--yellow);color:#1b2b1f;border-radius:14px;padding:12px 14px;font-weight:600;font-size:15px}
+.hint{font-size:13px;opacity:.65;margin-top:18px}
+[hidden]{display:none!important}
+</style>
+<main class="card">
+  <div class="emoji">🩴</div>
+  <h1>Amigo Secreto Havaianas</h1>
+  <div id="ask">
+    <p class="sub" id="hello">Toque para descobrir quem você tirou.</p>
+    <button id="go" type="button">Descobrir meu amigo secreto</button>
+  </div>
+  <div id="result" hidden>
+    <p class="label">Você tirou</p>
+    <div class="name" id="who"></div>
+    <div class="gift">O presente é um par de Havaianas</div>
+    <p class="hint">Guarde segredo. Só você viu esse nome.</p>
+  </div>
+  <div id="bad" hidden>
+    <p class="sub">Esse link não está completo. Peça o link de novo para quem organizou.</p>
+  </div>
+</main>
+<script>
+(function(){
+  var KEY="30f776ae397b";
+  var $=function(i){return document.getElementById(i)};
+  function dec(h){
+    if(!/^[0-9a-f]+$/i.test(h)||h.length%2)return null;
+    var k=[];for(var i=0;i<KEY.length;i+=2)k.push(parseInt(KEY.substr(i,2),16));
+    var b=new Uint8Array(h.length/2);
+    for(var j=0;j<b.length;j++)b[j]=parseInt(h.substr(j*2,2),16)^k[j%k.length];
+    try{return new TextDecoder().decode(b)}catch(e){return null}
+  }
+  var d=dec((location.hash||"").replace("#",""));
+  var p=d&&d.split("|");
+  if(!p||p.length!==2){$("ask").hidden=true;$("bad").hidden=false;return}
+  $("hello").textContent="Oi, "+p[0]+"! Toque para descobrir quem você tirou.";
+  $("go").addEventListener("click",function(){
+    $("who").textContent=p[1];
+    $("ask").hidden=true;$("result").hidden=false;
+  });
+})();
+</script>
+</body>
+</html>
